@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|models/|wasm/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
