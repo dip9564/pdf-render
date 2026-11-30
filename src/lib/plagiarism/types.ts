@@ -142,6 +142,7 @@ export interface SearchCoverageStats {
   fullPagesRetrieved: number;
   snippetOnlySources: number;
   failedSources: number;
+  warning?: string;
 }
 
 export interface PlagiarismOptions {

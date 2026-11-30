@@ -144,7 +144,7 @@ async function executeTavilyQuery(
   searchDepth: 'basic' | 'advanced',
   maxResults: number,
   apiKey?: string
-): Promise<{ ok: boolean; results: TavilySearchResultItem[] }> {
+): Promise<{ ok: boolean; results: TavilySearchResultItem[]; warning?: string }> {
   const payload = {
     query,
     search_depth: searchDepth,
@@ -162,7 +162,11 @@ async function executeTavilyQuery(
 
     if (response.ok) {
       const data = await response.json();
-      return { ok: true, results: (data.results || []) as TavilySearchResultItem[] };
+      return {
+        ok: !data.warning,
+        results: (data.results || []) as TavilySearchResultItem[],
+        warning: data.warning,
+      };
     }
 
     if (apiKey) {
@@ -246,6 +250,7 @@ export async function searchWebConcurrently(
 
   const candidateMap = new Map<string, CandidateSourceDocument>();
   let successfulQueries = 0;
+  let searchWarning: string | undefined;
 
   if (queries.length > 0) {
     const CONCURRENCY_LIMIT = 4;
@@ -255,12 +260,13 @@ export async function searchWebConcurrently(
       const batch = queries.slice(i, i + CONCURRENCY_LIMIT);
       await Promise.all(
         batch.map(async (q) => {
-          const { ok, results } = await executeTavilyQuery(
+          const { ok, results, warning } = await executeTavilyQuery(
             q,
             config.searchDepth,
             config.maxResults,
             options.apiKey
           );
+          if (warning && !searchWarning) searchWarning = warning;
           if (ok) successfulQueries++;
 
           for (const item of results) {
@@ -335,6 +341,7 @@ export async function searchWebConcurrently(
       fullPagesRetrieved,
       snippetOnlySources,
       failedSources,
+      warning: searchWarning,
     },
   };
 }

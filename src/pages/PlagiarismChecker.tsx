@@ -128,7 +128,11 @@ export default function PlagiarismChecker() {
       setResults(checkResults);
       // Auto-expand first 2 sources
       setExpandedSourceIndexes(new Set([1, 2]));
-      toast.success('Plagiarism & similarity check completed successfully!');
+      if (checkResults.searchCoverage?.warning) {
+        toast.warning(checkResults.searchCoverage.warning);
+      } else {
+        toast.success('Plagiarism & similarity check completed successfully!');
+      }
     } catch (err: any) {
       console.error('Plagiarism check error:', err);
       toast.error('Check failed: ' + (err.message || 'Unknown error'));
