@@ -20,7 +20,9 @@ const ProtectPdf = lazy(() => import('@/pages/ProtectPdf'));
 const ExtractText = lazy(() => import('@/pages/ExtractText'));
 const DocumentConverter = lazy(() => import('@/pages/DocumentConverter'));
 const FrontPageGenerator = lazy(() => import('@/pages/FrontPageGenerator'));
+const HandwritingGenerator = lazy(() => import('@/pages/HandwritingGenerator'));
 const CompressPdf = lazy(() => import('@/pages/CompressPdf'));
+const PlagiarismChecker = lazy(() => import('@/pages/PlagiarismChecker'));
 
 function PageLoading() {
   return (
@@ -76,11 +78,13 @@ export default function App() {
             <Route path="/extract-text" element={<ExtractText />} />
             <Route path="/convert" element={<DocumentConverter />} />
             <Route path="/front-page" element={<FrontPageGenerator />} />
+            <Route path="/handwriting" element={<HandwritingGenerator />} />
             <Route path="/word-to-pdf" element={<DocumentConverter initialTab="word-to-pdf" />} />
             <Route path="/pdf-to-word" element={<DocumentConverter initialTab="pdf-to-word" />} />
             <Route path="/pdf-to-excel" element={<DocumentConverter initialTab="pdf-to-excel" />} />
             <Route path="/rotate-pdf" element={<Navigate to="/organize-pdf" replace />} />
             <Route path="/compress-pdf" element={<CompressPdf />} />
+            <Route path="/plagiarism-checker" element={<PlagiarismChecker />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
